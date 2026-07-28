@@ -1,0 +1,11 @@
+{
+    "processing_request": "Обробляю запит...",
+    "downloading_video": "Завантажую відео...",
+    "converting_video": "Конвертую відео...",
+    "video_converted": "Ось твоє конвертоване відео!",
+    "video_sent_dm": "Відео надіслано тобі в особисті повідомлення!",
+    "no_url_provided": "URL не вказано.",
+    "no_video_found": "У цьому повідомленні не знайдено відео.",
+    "file_too_large": "Відео завелике для обробки (ліміт: {limit} МБ).",
+    "error_occurred": "Сталася помилка: {error}"
+}

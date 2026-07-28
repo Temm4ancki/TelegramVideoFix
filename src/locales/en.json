@@ -1,0 +1,11 @@
+{
+    "processing_request": "Processing your request...",
+    "downloading_video": "Downloading video...",
+    "converting_video": "Converting video...",
+    "video_converted": "Here is your converted video!",
+    "video_sent_dm": "Video sent to your DMs!",
+    "no_url_provided": "No URL was provided.",
+    "no_video_found": "No video found in that message.",
+    "file_too_large": "The video is too large to process (limit: {limit} MB).",
+    "error_occurred": "An error occurred: {error}"
+}

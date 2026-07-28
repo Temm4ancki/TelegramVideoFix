@@ -1,0 +1,11 @@
+{
+    "processing_request": "Обрабатываю запрос...",
+    "downloading_video": "Скачиваю видео...",
+    "converting_video": "Конвертирую видео...",
+    "video_converted": "Вот твоё конвертированное видео!",
+    "video_sent_dm": "Видео отправлено тебе в личные сообщения!",
+    "no_url_provided": "URL не указан.",
+    "no_video_found": "В этом сообщении не найдено видео.",
+    "file_too_large": "Видео слишком большое для обработки (лимит: {limit} МБ).",
+    "error_occurred": "Произошла ошибка: {error}"
+}

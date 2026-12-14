@@ -1,4 +1,5 @@
 @echo off
-title Telegram Video Fix
+title js.TelegramVideoFix
+echo Starting bot...
 pnpm start
 pause

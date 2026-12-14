@@ -1,4 +1,6 @@
-import { Client, GatewayIntentBits, Events, ApplicationCommandType } from 'discord.js';
+import { Client, GatewayIntentBits, Events, ApplicationCommandType, MessageFlags } from 'discord.js';
+import { ProxyAgent, setGlobalDispatcher } from 'undici';
+import { bootstrap } from 'global-agent';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +8,16 @@ import { env } from './lib/env.js';
 import { getUserLocale, t } from './lib/locales.js';
 import { processVideo, findVideoUrlInMessage } from './lib/videoProcessor.js';
 import { logFfmpegSetup } from './lib/ffmpeg.js';
+
+process.title = 'js.TelegramVideoFix';
+
+if (env.proxyUrl) {
+    bootstrap();
+    global.GLOBAL_AGENT.HTTP_PROXY = env.proxyUrl;
+    global.GLOBAL_AGENT.HTTPS_PROXY = env.proxyUrl;
+    setGlobalDispatcher(new ProxyAgent(env.proxyUrl));
+    console.log(`Using proxy: ${env.proxyUrl}`);
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMP_DIR = path.join(__dirname, '..', 'temp');
@@ -33,6 +45,9 @@ const client = new Client({
         GatewayIntentBits.DirectMessages,
     ],
 });
+
+//client.on(Events.Debug, (info) => console.log('[DEBUG]', info));
+client.on(Events.Error, (err) => console.error('[CLIENT ERROR]', err));
 
 process.on('uncaughtException', (error) => console.error('Uncaught Exception:', error));
 process.on('unhandledRejection', (reason) => console.error('Unhandled Rejection:', reason));
@@ -91,7 +106,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
     const locale = getUserLocale(interaction);
 
     try {
-        await interaction.reply({ content: t(locale, 'processing_request'), ephemeral: true });
+        await interaction.reply({ content: t(locale, 'processing_request'), flags: MessageFlags.Ephemeral });
     } catch (err) {
         console.error('Failed to send initial reply:', err.message);
         return;

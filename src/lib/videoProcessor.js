@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import axios from 'axios';
+import { MessageFlags } from 'discord.js';
 import { convertVideo } from './ffmpeg.js';
 import { t } from './locales.js';
 import { env } from './env.js';
@@ -87,7 +88,7 @@ export async function processVideo(interaction, url, tempDir, locale, { sendDM =
         try {
             await interaction.editReply({ content: message });
         } catch {
-            await interaction.followUp({ content: message, ephemeral: true });
+            await interaction.followUp({ content: message, flags: MessageFlags.Ephemeral });
         }
     } finally {
         cleanup(inputFile, outputFile);

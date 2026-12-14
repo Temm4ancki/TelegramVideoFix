@@ -3,3 +3,5 @@ node_modules/
 temp/
 *.log
 pnpm-lock.yaml
+TelegramVideoFix.bat
+package-lock.json

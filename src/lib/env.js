@@ -20,4 +20,5 @@ export const env = {
     ffmpegPathOverride: process.env.FFMPEG_PATH?.trim() || null,
     maxDownloadMb: optionalNumber('MAX_DOWNLOAD_MB', 100),
     convertTimeoutSeconds: optionalNumber('CONVERT_TIMEOUT_SECONDS', 300),
+    proxyUrl: process.env.PROXY_URL?.trim() || null,
 };
